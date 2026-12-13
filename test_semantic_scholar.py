@@ -1,29 +1,18 @@
-from backend.app.tools.semantic_scholar import convert_semantic_paper
+
+from backend.app.tools.semantic_scholar import semantic_scholar_search
 from backend.app.models.research_paper import ResearchPaper
 
+papers = semantic_scholar_search("protein folding", 5)
 
-sample_data = {
-    "paperId": "abc123",
-    "title": "Protein Folding",
-    "abstract": "Study of protein folding",
-    "year": 2025,
-    "authors": [
-        {"name": "John Smith"},
-        {"name": "Jane Doe"}
-    ],
-    "url": "https://example.com/paper",
-    "externalIds": {
-        "DOI": "10.1234/example"
-    }
-}
+print("\nNumber of papers retrieved:", len(papers))
 
-paper = convert_semantic_paper(sample_data)
+for i, paper in enumerate(papers, start=1):
 
-print(paper)
-print("\nTitle:", paper.title)
-print("Authors:", paper.authors)
-print("Year:", paper.year)
-print("Source:", paper.source)
-print("DOI:", paper.doi)
+    print(f"\n--- Paper {i} ---")
+    print("Title:", paper.title)
+    print("Authors:", paper.authors)
+    print("Year:", paper.year)
+    print("Source:", paper.source)
+    print("Paper ID:", paper.paper_id)
 
-print("\nIs ResearchPaper:", isinstance(paper, ResearchPaper))
+    print("Is ResearchPaper:", isinstance(paper, ResearchPaper))
