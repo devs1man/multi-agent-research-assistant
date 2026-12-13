@@ -11,5 +11,6 @@ class ResearchPaper(BaseModel):
     authors: list[str] = Field(default_factory=list)
     published_date: datetime | None = None
     source: str
+    year: int | None = None
     url: str | None = None
     doi: str | None = None
