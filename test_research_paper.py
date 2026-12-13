@@ -1,15 +1,13 @@
+from backend.app.tools.arxiv_search import arxiv_search
 from backend.app.models.research_paper import ResearchPaper
 
-paper = ResearchPaper(
-    paper_id="12345",
-    title="Protein Structure and Function",
-    abstract="This paper explores protein structure.",
-    authors=["John Smith", "Jane Doe"],
-    published_date="2025-01-15T10:00:00",
-    source="arxiv",
-    url="https://arxiv.org/abs/12345"
-)
+papers = arxiv_search("protein chemistry", 5)
 
-print(paper)
-print(paper.title)
-print(type(paper.published_date))
+print("Number of papers:", len(papers))
+
+for paper in papers:
+    print("\nTitle:", paper.title)
+    print("Abstract:", paper.abstract[:150])
+    print("Source:", paper.source)
+    print("Type:", type(paper))
+    print("Is ResearchPaper:", isinstance(paper, ResearchPaper))

@@ -1,3 +1,5 @@
+from backend.app.models.research_paper import ResearchPaper
+
 import httpx
 import xml.etree.ElementTree as ET
 
@@ -46,14 +48,16 @@ def arxiv_search(query: str, max_results: int = 5 ):
             for author in entry.findall(f"{ATOM}author")
         ]
 
-        paper_dict = {
-            "paper_id": paper_id,
-            "title": title,
-            "summary": summary,
-            "published": published,
-            "authors": authors
-        }
+        paper = ResearchPaper(
+        paper_id=paper_id,
+        title=title.strip(),
+        abstract=summary.strip(),
+        authors=authors,
+        published_date=published,
+        source="arxiv",
+        url=paper_id
+        )   
 
-        papers.append(paper_dict)
+    papers.append(paper)
     return papers
         
